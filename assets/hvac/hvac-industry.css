@@ -1,0 +1,81 @@
+/* HVAC contractor page theme. Shared component rules live in industry-detail-common.css. */
+#hvac-page {
+  --industry-hero-image: url('/images/hvac/hvac-plant-room.jpg'); /* DEV: replace with final HVAC plant room / AHU photo */
+  --industry-product-pattern: url('/images/cleanroom/product-architecture-background.png');
+  --industry-cert-image: none;
+}
+#hvac-page .cr-wrap { max-width: 1560px; }
+#hvac-page .cr-hero { background-color: #063352; }
+#hvac-page .cr-hero h1 { max-width: 860px; }
+#hvac-page .cr-eyebrow { margin: 56px 0 72px; }
+#hvac-page .cr-hero .cr-button i { font-size: 13px; }
+#hvac-page .cr-hero-link { display: inline-block; margin-top: 26px; color: #fff; font: 600 15px/1.4 Montserrat, Arial, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+#hvac-page .cr-hero-link i { margin-left: 6px; font-size: 12px; }
+
+/* Six "Why Choose" cards, moved to the top per client request */
+#hvac-page .cr-benefits-six { grid-template-columns: repeat(3, 1fr); row-gap: 64px; }
+#hvac-page .cr-benefits-six .cr-card { min-height: 260px; }
+#hvac-page .cr-benefits-six .cr-card-icon img { width: 80px; height: 80px; }
+#hvac-page .cr-benefits-six .cr-card-icon { background: transparent; }
+
+/* Grade table */
+#hvac-page .cr-grades { margin-top: 100px; }
+#hvac-page .cr-table-scroll { overflow-x: auto; background: #fff; border-radius: 5px; box-shadow: 0 3px 12px #00000008; }
+#hvac-page .cr-grade-table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 820px; }
+#hvac-page .cr-grade-table th, #hvac-page .cr-grade-table td { padding: 18px 22px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+#hvac-page .cr-grade-table thead th { background: var(--cr-blue); color: #fff; font: 700 14px/1.4 Montserrat, Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+#hvac-page .cr-grade-table tbody th { color: var(--cr-blue); font: 700 18px/1.3 Montserrat, Arial, sans-serif; white-space: nowrap; }
+#hvac-page .cr-grade-table tbody tr:nth-child(even) { background: #f8fbfe; }
+#hvac-page .cr-grade-table a { font-weight: 600; }
+#hvac-page .cr-table-note { margin-top: 22px; font-size: 16px; color: #777; }
+
+/* Product cards: cut-out product shots need contain, not cover */
+#hvac-page .cr-product-image-contain { background: #f4f6f8; }
+#hvac-page .cr-product-image-contain img { object-fit: contain; padding: 12px; }
+#hvac-page .cr-related { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 44px; color: #fff; font: 600 15px/1.4 Montserrat, Arial, sans-serif; }
+#hvac-page .cr-related span { color: #fff; opacity: .75; }
+#hvac-page .cr-related a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+#hvac-page .cr-sectors { padding: 100px 0; }
+
+/* No photo band above certification on this page */
+#hvac-page .cr-certification { margin-top: 0; }
+#hvac-page .cr-logos-light { margin-top: 64px; }
+#hvac-page .cr-logos-light img:not(:first-child) { filter: brightness(0) invert(1); opacity: .9; }
+
+#hvac-page .cr-captcha-placeholder { width: 304px; height: 78px; border: 1px solid #d3d3d3; border-radius: 3px; background: #f9f9f9; display: flex; align-items: center; justify-content: center; color: #999; font-size: 13px; }
+
+/* Sticky mobile CTA (65% of paid LinkedIn sessions are mobile) */
+#hvac-page .cr-mobile-cta { display: none; }
+
+@media (max-width: 1000px) {
+  #hvac-page .cr-benefits-six { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #hvac-page .cr-hero { min-height: 0; padding-bottom: 90px; }
+  #hvac-page .cr-eyebrow { margin: 22px 0 20px; }
+  #hvac-page .cr-hero h1 { margin-bottom: 18px !important; }
+  #hvac-page .cr-hero .cr-buttons { margin-top: 20px; gap: 12px; }
+  #hvac-page .cr-hero .cr-button { flex: 1 1 100%; min-height: 48px; font-size: 13px; }
+  #hvac-page .cr-mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #fff; box-shadow: 0 -2px 10px #0000001f; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+  #hvac-page .cr-mobile-cta a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 3px; font: 700 13px/1 Montserrat, Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+  #hvac-page .cr-mobile-call { border: 1px solid var(--cr-blue); color: var(--cr-blue); flex: 0 0 34%; }
+  #hvac-page .cr-mobile-quote { background: var(--cr-blue); color: #fff !important; }
+  #hvac-page { padding-bottom: 70px; }
+  /* Page-level Call + Quote bar replaces the shell's single Quick Quote pill on this page */
+  .bf-shell .mobile-sticky-cta { display: none !important; }
+}
+@media (max-width: 600px) {
+  #hvac-page .cr-benefits-six { grid-template-columns: 1fr; }
+  #hvac-page .cr-sectors { padding: 60px 0; }
+  #hvac-page .cr-grades { margin-top: 60px; }
+  /* Grade table becomes labelled cards on phones */
+  #hvac-page .cr-table-scroll { background: transparent; box-shadow: none; overflow: visible; }
+  #hvac-page .cr-grade-table { min-width: 0; font-size: 15px; }
+  #hvac-page .cr-grade-table thead { display: none; }
+  #hvac-page .cr-grade-table, #hvac-page .cr-grade-table tbody { display: block; }
+  #hvac-page .cr-grade-table tbody tr { display: block; background: #fff !important; border-radius: 5px; box-shadow: 0 3px 12px #0000000d; margin-bottom: 14px; padding: 14px 16px; }
+  #hvac-page .cr-grade-table tbody th { display: block; border: 0; padding: 0 0 8px; font-size: 20px; }
+  #hvac-page .cr-grade-table tbody td { display: grid; grid-template-columns: 96px 1fr; gap: 10px; border: 0; padding: 5px 0; }
+  #hvac-page .cr-grade-table tbody td::before { content: attr(data-label); font: 700 11px/1.6 Montserrat, Arial, sans-serif; text-transform: uppercase; color: #999; letter-spacing: .4px; }
+}

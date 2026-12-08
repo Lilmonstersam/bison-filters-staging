@@ -1,0 +1,15 @@
+/* Shared layout rules for industry landing pages. */
+div.container.main-container {
+    margin: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 768px) {
+    div.container.main-container {
+        margin: 0;
+        max-width: 100% !important;
+        padding: 0 !important;
+        width: 100%;
+    }
+}

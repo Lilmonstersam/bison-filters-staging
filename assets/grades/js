@@ -1,0 +1,393 @@
+var ActionService=function() {
+ActionService.initializeBase(this);
+this._timeout = 0;
+this._userContext = null;
+this._succeeded = null;
+this._failed = null;
+}
+ActionService.prototype={
+_get_path:function() {
+ var p = this.get_path();
+ if (p) return p;
+ else return ActionService._staticInstance.get_path();},
+GetCustomerSalesOrderForTracking:function(salesOrderCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCustomerSalesOrderForTracking',false,{salesOrderCode:salesOrderCode},succeededCallback,failedCallback,userContext); },
+ShippingMethod:function(addresNameValuePairOverride,id,addressId,itemSpecificType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ShippingMethod',false,{addresNameValuePairOverride:addresNameValuePairOverride,id:id,addressId:addressId,itemSpecificType:itemSpecificType},succeededCallback,failedCallback,userContext); },
+GetShippingCalculation:function(shippingMethodCode,freightCalculation,rateID,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetShippingCalculation',false,{shippingMethodCode:shippingMethodCode,freightCalculation:freightCalculation,rateID:rateID},succeededCallback,failedCallback,userContext); },
+GetShippingMethodRates:function(shippingMethodInfo,addressNameValuPairOverride,addressId,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetShippingMethodRates',false,{shippingMethodInfo:shippingMethodInfo,addressNameValuPairOverride:addressNameValuPairOverride,addressId:addressId},succeededCallback,failedCallback,userContext); },
+GetStates:function(forCountry,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStates',false,{forCountry:forCountry},succeededCallback,failedCallback,userContext); },
+GetPricingLevel:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetPricingLevel',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+GetOrderHistory:function(pages,current,searchKey,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetOrderHistory',false,{pages:pages,current:current,searchKey:searchKey},succeededCallback,failedCallback,userContext); },
+GetCustomerOpenInvoices:function(pages,current,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCustomerOpenInvoices',false,{pages:pages,current:current},succeededCallback,failedCallback,userContext); },
+AddNewAddress:function(addresNameValuePair,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddNewAddress',false,{addresNameValuePair:addresNameValuePair},succeededCallback,failedCallback,userContext); },
+GetItemPrice:function(itemCode,itemType,unitMeasureCode,composition,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemPrice',false,{itemCode:itemCode,itemType:itemType,unitMeasureCode:unitMeasureCode,composition:composition},succeededCallback,failedCallback,userContext); },
+GetProductCompareImageLinks:function(productIDs,includejavascript,xmlpackagename,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProductCompareImageLinks',false,{productIDs:productIDs,includejavascript:includejavascript,xmlpackagename:xmlpackagename},succeededCallback,failedCallback,userContext); },
+RemoveMiniCartItem:function(cartRecordID,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'RemoveMiniCartItem',false,{cartRecordID:cartRecordID},succeededCallback,failedCallback,userContext); },
+AddToCart:function(counter,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddToCart',false,{counter:counter},succeededCallback,failedCallback,userContext); },
+ShoppingCartNumber:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ShoppingCartNumber',false,{},succeededCallback,failedCallback,userContext); },
+GetShoppingCartNumberOfItems:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetShoppingCartNumberOfItems',false,{},succeededCallback,failedCallback,userContext); },
+UpdateCartItemQuantity:function(cartRecordID,Quantity,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateCartItemQuantity',false,{cartRecordID:cartRecordID,Quantity:Quantity},succeededCallback,failedCallback,userContext); },
+GetAccessoryItemForMinicart:function(counter,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetAccessoryItemForMinicart',false,{counter:counter},succeededCallback,failedCallback,userContext); },
+RedirectToPayPalCheckoutMinicart:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'RedirectToPayPalCheckoutMinicart',false,{},succeededCallback,failedCallback,userContext); },
+BuildMiniCart:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'BuildMiniCart',false,{},succeededCallback,failedCallback,userContext); },
+UpdateCart:function(qtyArray,chkArray,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateCart',false,{qtyArray:qtyArray,chkArray:chkArray},succeededCallback,failedCallback,userContext); },
+CreateLeadTaskController:function(list,task,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'CreateLeadTaskController',false,{list:list,task:task},succeededCallback,failedCallback,userContext); },
+GetCaseHistory:function(activityStatus,period,searchString,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCaseHistory',false,{activityStatus:activityStatus,period:period,searchString:searchString},succeededCallback,failedCallback,userContext); },
+GetSystemPostalCode:function(countryname,postalcode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetSystemPostalCode',false,{countryname:countryname,postalcode:postalcode},succeededCallback,failedCallback,userContext); },
+SaveNotificationService:function(notificationType,itemCode,itemType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'SaveNotificationService',false,{notificationType:notificationType,itemCode:itemCode,itemType:itemType},succeededCallback,failedCallback,userContext); },
+GetShippingMethodCalc:function(country,state,postalCode,addressType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetShippingMethodCalc',false,{country:country,state:state,postalCode:postalCode,addressType:addressType},succeededCallback,failedCallback,userContext); },
+GetRegisteredCustomerShippingAddress:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetRegisteredCustomerShippingAddress',false,{},succeededCallback,failedCallback,userContext); },
+PopulateStates:function(list,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'PopulateStates',false,{list:list},succeededCallback,failedCallback,userContext); },
+GetGlobalConfig:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetGlobalConfig',false,{},succeededCallback,failedCallback,userContext); },
+ExitSiteEditor:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ExitSiteEditor',false,{},succeededCallback,failedCallback,userContext); },
+LoadStringResources:function(keys,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'LoadStringResources',false,{keys:keys},succeededCallback,failedCallback,userContext); },
+LoadAppConfigs:function(keys,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'LoadAppConfigs',false,{keys:keys},succeededCallback,failedCallback,userContext); },
+GenerateRequestCode:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GenerateRequestCode',false,{},succeededCallback,failedCallback,userContext); },
+GetCreditCardInfo:function(cardCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCreditCardInfo',false,{cardCode:cardCode},succeededCallback,failedCallback,userContext); },
+ClearCreditCardInfo:function(cardCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ClearCreditCardInfo',false,{cardCode:cardCode},succeededCallback,failedCallback,userContext); },
+MoveItemToRegistry:function(sourceRegistryID,targetRegistryID,registryItemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'MoveItemToRegistry',false,{sourceRegistryID:sourceRegistryID,targetRegistryID:targetRegistryID,registryItemCode:registryItemCode},succeededCallback,failedCallback,userContext); },
+UpdateRegistryItem:function(registryItemCode,comment,sortOrder,quantity,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateRegistryItem',false,{registryItemCode:registryItemCode,comment:comment,sortOrder:sortOrder,quantity:quantity},succeededCallback,failedCallback,userContext); },
+DeleteRegistryItem:function(registryItemCode,giftRegistryId,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DeleteRegistryItem',false,{registryItemCode:registryItemCode,giftRegistryId:giftRegistryId},succeededCallback,failedCallback,userContext); },
+FindRegistriesReturnJSON:function(firstName,lastName,eventTitle,currentRow,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'FindRegistriesReturnJSON',false,{firstName:firstName,lastName:lastName,eventTitle:eventTitle,currentRow:currentRow},succeededCallback,failedCallback,userContext); },
+DeleteGiftRegistry:function(giftRegistryID,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DeleteGiftRegistry',false,{giftRegistryID:giftRegistryID},succeededCallback,failedCallback,userContext); },
+GetCustomerInfo:function(infoType,nopaymentOptions,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCustomerInfo',false,{infoType:infoType,nopaymentOptions:nopaymentOptions},succeededCallback,failedCallback,userContext); },
+OnePageCheckoutStep1:function(profile,shippingAddress,validate,addressId,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'OnePageCheckoutStep1',false,{profile:profile,shippingAddress:shippingAddress,validate:validate,addressId:addressId},succeededCallback,failedCallback,userContext); },
+OnePageCheckoutStep2:function(shippingMethod,freight,freightCalculation,realTimeRateGUID,ItemSpecificType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'OnePageCheckoutStep2',false,{shippingMethod:shippingMethod,freight:freight,freightCalculation:freightCalculation,realTimeRateGUID:realTimeRateGUID,ItemSpecificType:ItemSpecificType},succeededCallback,failedCallback,userContext); },
+IsBillingInfoCorrect:function(countryCode,postalCode,stateCode,isWithRequiredAge,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'IsBillingInfoCorrect',false,{countryCode:countryCode,postalCode:postalCode,stateCode:stateCode,isWithRequiredAge:isWithRequiredAge},succeededCallback,failedCallback,userContext); },
+UpdateAccountInfo:function(account,captcha,newPassword,oldPassword,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateAccountInfo',false,{account:account,captcha:captcha,newPassword:newPassword,oldPassword:oldPassword},succeededCallback,failedCallback,userContext); },
+GetCustomerShipTo:function(ShipToCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCustomerShipTo',false,{ShipToCode:ShipToCode},succeededCallback,failedCallback,userContext); },
+GetMatrixGroupItems:function(itemCode,pageSize,pageNumber,imageSize,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetMatrixGroupItems',false,{itemCode:itemCode,pageSize:pageSize,pageNumber:pageNumber,imageSize:imageSize},succeededCallback,failedCallback,userContext); },
+AddToCartEx:function(counter,quantity,kitcomposition,unitmeasure,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddToCartEx',false,{counter:counter,quantity:quantity,kitcomposition:kitcomposition,unitmeasure:unitmeasure},succeededCallback,failedCallback,userContext); },
+AddToCartWithWarehouseCode:function(counter,quantity,kitcomposition,unitmeasure,wareHouseCode,actualStock,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddToCartWithWarehouseCode',false,{counter:counter,quantity:quantity,kitcomposition:kitcomposition,unitmeasure:unitmeasure,wareHouseCode:wareHouseCode,actualStock:actualStock},succeededCallback,failedCallback,userContext); },
+GetItemPopup:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemPopup',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+GetMatrixItemDetails:function(itemCounter,itemCode,matrixCombination,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetMatrixItemDetails',false,{itemCounter:itemCounter,itemCode:itemCode,matrixCombination:matrixCombination},succeededCallback,failedCallback,userContext); },
+GetItemReviews:function(itemCode,sort,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemReviews',false,{itemCode:itemCode,sort:sort},succeededCallback,failedCallback,userContext); },
+GetItemImage:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemImage',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+CreateUpdateItemReview:function(itemCode,rating,comment,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'CreateUpdateItemReview',false,{itemCode:itemCode,rating:rating,comment:comment},succeededCallback,failedCallback,userContext); },
+VoteItemReview:function(itemCode,voterCustomerCode,voterContactCode,vote,customerCode,contactCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'VoteItemReview',false,{itemCode:itemCode,voterCustomerCode:voterCustomerCode,voterContactCode:voterContactCode,vote:vote,customerCode:customerCode,contactCode:contactCode},succeededCallback,failedCallback,userContext); },
+NotifyOnPriceDrop:function(itemcode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'NotifyOnPriceDrop',false,{itemcode:itemcode},succeededCallback,failedCallback,userContext); },
+NotifyOnAvailability:function(itemcode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'NotifyOnAvailability',false,{itemcode:itemcode},succeededCallback,failedCallback,userContext); },
+GetWarehouseByAddress:function(storeTypeCode,longtitude,latitude,distance,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetWarehouseByAddress',false,{storeTypeCode:storeTypeCode,longtitude:longtitude,latitude:latitude,distance:distance},succeededCallback,failedCallback,userContext); },
+UpdateStringResourceConfigValue:function(contentKey,contentValue,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateStringResourceConfigValue',false,{contentKey:contentKey,contentValue:contentValue},succeededCallback,failedCallback,userContext); },
+IsPageEditMode:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'IsPageEditMode',false,{},succeededCallback,failedCallback,userContext); },
+TogglePageEditMode:function(mode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'TogglePageEditMode',false,{mode:mode},succeededCallback,failedCallback,userContext); },
+UpdateTopicFromEditor:function(topicId,htmlContent,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateTopicFromEditor',false,{topicId:topicId,htmlContent:htmlContent},succeededCallback,failedCallback,userContext); },
+UpdateItemDescriptionFromEditor:function(contentKey,contentValue,contentType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateItemDescriptionFromEditor',false,{contentKey:contentKey,contentValue:contentValue,contentType:contentType},succeededCallback,failedCallback,userContext); },
+GetProductImageData:function(counter,itemCode,itemType,matrixGroupCounter,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProductImageData',false,{counter:counter,itemCode:itemCode,itemType:itemType,matrixGroupCounter:matrixGroupCounter},succeededCallback,failedCallback,userContext); },
+ImageUploadSetAsImageDefault:function(itemCode,fileName,size,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ImageUploadSetAsImageDefault',false,{itemCode:itemCode,fileName:fileName,size:size},succeededCallback,failedCallback,userContext); },
+ImageGetDuplicateImageFilename:function(filename,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ImageGetDuplicateImageFilename',false,{filename:filename},succeededCallback,failedCallback,userContext); },
+GetNewCustomers:function(displayLimit,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetNewCustomers',false,{displayLimit:displayLimit},succeededCallback,failedCallback,userContext); },
+GetProductsLowInFreeStock:function(threshold,displayLimit,isActiveOnly,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProductsLowInFreeStock',false,{threshold:threshold,displayLimit:displayLimit,isActiveOnly:isActiveOnly},succeededCallback,failedCallback,userContext); },
+GetStoreSettings:function(keys,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStoreSettings',false,{keys:keys},succeededCallback,failedCallback,userContext); },
+GetWebRecentOrders:function(displayLimit,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetWebRecentOrders',false,{displayLimit:displayLimit},succeededCallback,failedCallback,userContext); },
+GetWebStats:function(rangeType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetWebStats',false,{rangeType:rangeType},succeededCallback,failedCallback,userContext); },
+GetWebSales:function(rangeType,dateFrom,dateTo,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetWebSales',false,{rangeType:rangeType,dateFrom:dateFrom,dateTo:dateTo},succeededCallback,failedCallback,userContext); },
+GetWebVisitors:function(dimension,dateFrom,dateTo,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetWebVisitors',false,{dimension:dimension,dateFrom:dateFrom,dateTo:dateTo},succeededCallback,failedCallback,userContext); },
+RequestAddressBestMatch:function(billing,shipping,isResidence,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'RequestAddressBestMatch',false,{billing:billing,shipping:shipping,isResidence:isResidence},succeededCallback,failedCallback,userContext); },
+GetStringResources:function(keys,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStringResources',false,{keys:keys},succeededCallback,failedCallback,userContext); },
+GetAddressList:function(countryCode,postalCode,stateCode,searchString,exactMatch,pageNumber,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetAddressList',false,{countryCode:countryCode,postalCode:postalCode,stateCode:stateCode,searchString:searchString,exactMatch:exactMatch,pageNumber:pageNumber},succeededCallback,failedCallback,userContext); },
+GetCity:function(countryCode,postalCode,stateCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCity',false,{countryCode:countryCode,postalCode:postalCode,stateCode:stateCode},succeededCallback,failedCallback,userContext); },
+GetCounty:function(countryCode,postalCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCounty',false,{countryCode:countryCode,postalCode:postalCode},succeededCallback,failedCallback,userContext); },
+IsStateCodeValid:function(countryCode,postalCode,stateCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'IsStateCodeValid',false,{countryCode:countryCode,postalCode:postalCode,stateCode:stateCode},succeededCallback,failedCallback,userContext); },
+IsPostalCodeValid:function(countryCode,postalCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'IsPostalCodeValid',false,{countryCode:countryCode,postalCode:postalCode},succeededCallback,failedCallback,userContext); },
+ValidatePostalCode:function(country,postal,stateCode,shipToCountry,shipToPostal,shipToStateCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ValidatePostalCode',false,{country:country,postal:postal,stateCode:stateCode,shipToCountry:shipToCountry,shipToPostal:shipToPostal,shipToStateCode:shipToStateCode},succeededCallback,failedCallback,userContext); },
+ApplyCreditMemos:function(jsonData,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ApplyCreditMemos',false,{jsonData:jsonData},succeededCallback,failedCallback,userContext); },
+ApplyLoyaltyPoints:function(points,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ApplyLoyaltyPoints',false,{points:points},succeededCallback,failedCallback,userContext); },
+ApplyGiftCodes:function(jsonData,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ApplyGiftCodes',false,{jsonData:jsonData},succeededCallback,failedCallback,userContext); },
+VerifyGiftCode:function(code,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'VerifyGiftCode',false,{code:code},succeededCallback,failedCallback,userContext); },
+CheckIfGiftCodeIsOwned:function(code,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'CheckIfGiftCodeIsOwned',false,{code:code},succeededCallback,failedCallback,userContext); },
+AddGiftCode:function(code,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddGiftCode',false,{code:code},succeededCallback,failedCallback,userContext); },
+RemoveGiftCode:function(code,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'RemoveGiftCode',false,{code:code},succeededCallback,failedCallback,userContext); },
+GetInventoryFreeStock:function(itemCode,unitMeasureCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetInventoryFreeStock',false,{itemCode:itemCode,unitMeasureCode:unitMeasureCode},succeededCallback,failedCallback,userContext); },
+Version:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'Version',false,{},succeededCallback,failedCallback,userContext); },
+SyncImages:function(totalImages,currentImageRow,syncType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'SyncImages',false,{totalImages:totalImages,currentImageRow:currentImageRow,syncType:syncType},succeededCallback,failedCallback,userContext); },
+GetItemImages:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemImages',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+GetStorePickUpInitialnfoToJSON:function(itemCode,unitMeassureCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStorePickUpInitialnfoToJSON',false,{itemCode:itemCode,unitMeassureCode:unitMeassureCode},succeededCallback,failedCallback,userContext); },
+GetStorePickupInventoryWarehouseListToJSON:function(isFirstLoad,itemCode,kitComposition,unitMeasureCode,postalCode,city,state,country,nextRecord,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStorePickupInventoryWarehouseListToJSON',false,{isFirstLoad:isFirstLoad,itemCode:itemCode,kitComposition:kitComposition,unitMeasureCode:unitMeasureCode,postalCode:postalCode,city:city,state:state,country:country,nextRecord:nextRecord},succeededCallback,failedCallback,userContext); },
+GetStorePickupWarehouseStoreHoursToJSON:function(warehouseCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStorePickupWarehouseStoreHoursToJSON',false,{warehouseCode:warehouseCode},succeededCallback,failedCallback,userContext); },
+GetStorePickupWarehouseInfo:function(warehouseCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetStorePickupWarehouseInfo',false,{warehouseCode:warehouseCode},succeededCallback,failedCallback,userContext); },
+GetOverSizedItemShippingMethodToJson:function(itemCode,unitMeasure,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetOverSizedItemShippingMethodToJson',false,{itemCode:itemCode,unitMeasure:unitMeasure},succeededCallback,failedCallback,userContext); },
+AddItemToCart:function(itemCounter,itemCode,quantity,unitMeasureCode,cartTypeIndex,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddItemToCart',false,{itemCounter:itemCounter,itemCode:itemCode,quantity:quantity,unitMeasureCode:unitMeasureCode,cartTypeIndex:cartTypeIndex},succeededCallback,failedCallback,userContext); },
+ValidateEmailAddress:function(initializeRequest,emailAddress,accountType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ValidateEmailAddress',false,{initializeRequest:initializeRequest,emailAddress:emailAddress,accountType:accountType},succeededCallback,failedCallback,userContext); },
+GetProductRatingSummary:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProductRatingSummary',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+GetProductRatings:function(itemCode,nextRecord,ratingPageSize,sortBy,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProductRatings',false,{itemCode:itemCode,nextRecord:nextRecord,ratingPageSize:ratingPageSize,sortBy:sortBy},succeededCallback,failedCallback,userContext); },
+RateComment:function(itemCode,customerId,contactId,vote,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'RateComment',false,{itemCode:itemCode,customerId:customerId,contactId:contactId,vote:vote},succeededCallback,failedCallback,userContext); },
+GetCustomerCurrentRatingJson:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetCustomerCurrentRatingJson',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+SaveRating:function(itemCode,rating,comment,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'SaveRating',false,{itemCode:itemCode,rating:rating,comment:comment},succeededCallback,failedCallback,userContext); },
+CheckProductNotificationSubscription:function(notificationType,itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'CheckProductNotificationSubscription',false,{notificationType:notificationType,itemCode:itemCode},succeededCallback,failedCallback,userContext); },
+VoidRMA:function(rmaCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'VoidRMA',false,{rmaCode:rmaCode},succeededCallback,failedCallback,userContext); },
+GetItemSalesPrice:function(counter,itemCode,quantity,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetItemSalesPrice',false,{counter:counter,itemCode:itemCode,quantity:quantity},succeededCallback,failedCallback,userContext); },
+GetAmountCustomerCurrencyFormat:function(amount,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetAmountCustomerCurrencyFormat',false,{amount:amount},succeededCallback,failedCallback,userContext); },
+GetExpectedShippingDate:function(itemCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetExpectedShippingDate',false,{itemCode:itemCode},succeededCallback,failedCallback,userContext); }}
+ActionService.registerClass('ActionService',Sys.Net.WebServiceProxy);
+ActionService._staticInstance = new ActionService();
+ActionService.set_path = function(value) { ActionService._staticInstance.set_path(value); }
+ActionService.get_path = function() { return ActionService._staticInstance.get_path(); }
+ActionService.set_timeout = function(value) { ActionService._staticInstance.set_timeout(value); }
+ActionService.get_timeout = function() { return ActionService._staticInstance.get_timeout(); }
+ActionService.set_defaultUserContext = function(value) { ActionService._staticInstance.set_defaultUserContext(value); }
+ActionService.get_defaultUserContext = function() { return ActionService._staticInstance.get_defaultUserContext(); }
+ActionService.set_defaultSucceededCallback = function(value) { ActionService._staticInstance.set_defaultSucceededCallback(value); }
+ActionService.get_defaultSucceededCallback = function() { return ActionService._staticInstance.get_defaultSucceededCallback(); }
+ActionService.set_defaultFailedCallback = function(value) { ActionService._staticInstance.set_defaultFailedCallback(value); }
+ActionService.get_defaultFailedCallback = function() { return ActionService._staticInstance.get_defaultFailedCallback(); }
+ActionService.set_enableJsonp = function(value) { ActionService._staticInstance.set_enableJsonp(value); }
+ActionService.get_enableJsonp = function() { return ActionService._staticInstance.get_enableJsonp(); }
+ActionService.set_jsonpCallbackParameter = function(value) { ActionService._staticInstance.set_jsonpCallbackParameter(value); }
+ActionService.get_jsonpCallbackParameter = function() { return ActionService._staticInstance.get_jsonpCallbackParameter(); }
+ActionService.set_path("/actionservice.asmx");
+ActionService.GetCustomerSalesOrderForTracking= function(salesOrderCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCustomerSalesOrderForTracking(salesOrderCode,onSuccess,onFailed,userContext); }
+ActionService.ShippingMethod= function(addresNameValuePairOverride,id,addressId,itemSpecificType,onSuccess,onFailed,userContext) {ActionService._staticInstance.ShippingMethod(addresNameValuePairOverride,id,addressId,itemSpecificType,onSuccess,onFailed,userContext); }
+ActionService.GetShippingCalculation= function(shippingMethodCode,freightCalculation,rateID,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetShippingCalculation(shippingMethodCode,freightCalculation,rateID,onSuccess,onFailed,userContext); }
+ActionService.GetShippingMethodRates= function(shippingMethodInfo,addressNameValuPairOverride,addressId,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetShippingMethodRates(shippingMethodInfo,addressNameValuPairOverride,addressId,onSuccess,onFailed,userContext); }
+ActionService.GetStates= function(forCountry,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStates(forCountry,onSuccess,onFailed,userContext); }
+ActionService.GetPricingLevel= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetPricingLevel(itemCode,onSuccess,onFailed,userContext); }
+ActionService.GetOrderHistory= function(pages,current,searchKey,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetOrderHistory(pages,current,searchKey,onSuccess,onFailed,userContext); }
+ActionService.GetCustomerOpenInvoices= function(pages,current,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCustomerOpenInvoices(pages,current,onSuccess,onFailed,userContext); }
+ActionService.AddNewAddress= function(addresNameValuePair,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddNewAddress(addresNameValuePair,onSuccess,onFailed,userContext); }
+ActionService.GetItemPrice= function(itemCode,itemType,unitMeasureCode,composition,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemPrice(itemCode,itemType,unitMeasureCode,composition,onSuccess,onFailed,userContext); }
+ActionService.GetProductCompareImageLinks= function(productIDs,includejavascript,xmlpackagename,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetProductCompareImageLinks(productIDs,includejavascript,xmlpackagename,onSuccess,onFailed,userContext); }
+ActionService.RemoveMiniCartItem= function(cartRecordID,onSuccess,onFailed,userContext) {ActionService._staticInstance.RemoveMiniCartItem(cartRecordID,onSuccess,onFailed,userContext); }
+ActionService.AddToCart= function(counter,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddToCart(counter,onSuccess,onFailed,userContext); }
+ActionService.ShoppingCartNumber= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.ShoppingCartNumber(onSuccess,onFailed,userContext); }
+ActionService.GetShoppingCartNumberOfItems= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.GetShoppingCartNumberOfItems(onSuccess,onFailed,userContext); }
+ActionService.UpdateCartItemQuantity= function(cartRecordID,Quantity,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateCartItemQuantity(cartRecordID,Quantity,onSuccess,onFailed,userContext); }
+ActionService.GetAccessoryItemForMinicart= function(counter,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetAccessoryItemForMinicart(counter,onSuccess,onFailed,userContext); }
+ActionService.RedirectToPayPalCheckoutMinicart= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.RedirectToPayPalCheckoutMinicart(onSuccess,onFailed,userContext); }
+ActionService.BuildMiniCart= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.BuildMiniCart(onSuccess,onFailed,userContext); }
+ActionService.UpdateCart= function(qtyArray,chkArray,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateCart(qtyArray,chkArray,onSuccess,onFailed,userContext); }
+ActionService.CreateLeadTaskController= function(list,task,onSuccess,onFailed,userContext) {ActionService._staticInstance.CreateLeadTaskController(list,task,onSuccess,onFailed,userContext); }
+ActionService.GetCaseHistory= function(activityStatus,period,searchString,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCaseHistory(activityStatus,period,searchString,onSuccess,onFailed,userContext); }
+ActionService.GetSystemPostalCode= function(countryname,postalcode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetSystemPostalCode(countryname,postalcode,onSuccess,onFailed,userContext); }
+ActionService.SaveNotificationService= function(notificationType,itemCode,itemType,onSuccess,onFailed,userContext) {ActionService._staticInstance.SaveNotificationService(notificationType,itemCode,itemType,onSuccess,onFailed,userContext); }
+ActionService.GetShippingMethodCalc= function(country,state,postalCode,addressType,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetShippingMethodCalc(country,state,postalCode,addressType,onSuccess,onFailed,userContext); }
+ActionService.GetRegisteredCustomerShippingAddress= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.GetRegisteredCustomerShippingAddress(onSuccess,onFailed,userContext); }
+ActionService.PopulateStates= function(list,onSuccess,onFailed,userContext) {ActionService._staticInstance.PopulateStates(list,onSuccess,onFailed,userContext); }
+ActionService.GetGlobalConfig= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.GetGlobalConfig(onSuccess,onFailed,userContext); }
+ActionService.ExitSiteEditor= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.ExitSiteEditor(onSuccess,onFailed,userContext); }
+ActionService.LoadStringResources= function(keys,onSuccess,onFailed,userContext) {ActionService._staticInstance.LoadStringResources(keys,onSuccess,onFailed,userContext); }
+ActionService.LoadAppConfigs= function(keys,onSuccess,onFailed,userContext) {ActionService._staticInstance.LoadAppConfigs(keys,onSuccess,onFailed,userContext); }
+ActionService.GenerateRequestCode= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.GenerateRequestCode(onSuccess,onFailed,userContext); }
+ActionService.GetCreditCardInfo= function(cardCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCreditCardInfo(cardCode,onSuccess,onFailed,userContext); }
+ActionService.ClearCreditCardInfo= function(cardCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.ClearCreditCardInfo(cardCode,onSuccess,onFailed,userContext); }
+ActionService.MoveItemToRegistry= function(sourceRegistryID,targetRegistryID,registryItemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.MoveItemToRegistry(sourceRegistryID,targetRegistryID,registryItemCode,onSuccess,onFailed,userContext); }
+ActionService.UpdateRegistryItem= function(registryItemCode,comment,sortOrder,quantity,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateRegistryItem(registryItemCode,comment,sortOrder,quantity,onSuccess,onFailed,userContext); }
+ActionService.DeleteRegistryItem= function(registryItemCode,giftRegistryId,onSuccess,onFailed,userContext) {ActionService._staticInstance.DeleteRegistryItem(registryItemCode,giftRegistryId,onSuccess,onFailed,userContext); }
+ActionService.FindRegistriesReturnJSON= function(firstName,lastName,eventTitle,currentRow,onSuccess,onFailed,userContext) {ActionService._staticInstance.FindRegistriesReturnJSON(firstName,lastName,eventTitle,currentRow,onSuccess,onFailed,userContext); }
+ActionService.DeleteGiftRegistry= function(giftRegistryID,onSuccess,onFailed,userContext) {ActionService._staticInstance.DeleteGiftRegistry(giftRegistryID,onSuccess,onFailed,userContext); }
+ActionService.GetCustomerInfo= function(infoType,nopaymentOptions,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCustomerInfo(infoType,nopaymentOptions,onSuccess,onFailed,userContext); }
+ActionService.OnePageCheckoutStep1= function(profile,shippingAddress,validate,addressId,onSuccess,onFailed,userContext) {ActionService._staticInstance.OnePageCheckoutStep1(profile,shippingAddress,validate,addressId,onSuccess,onFailed,userContext); }
+ActionService.OnePageCheckoutStep2= function(shippingMethod,freight,freightCalculation,realTimeRateGUID,ItemSpecificType,onSuccess,onFailed,userContext) {ActionService._staticInstance.OnePageCheckoutStep2(shippingMethod,freight,freightCalculation,realTimeRateGUID,ItemSpecificType,onSuccess,onFailed,userContext); }
+ActionService.IsBillingInfoCorrect= function(countryCode,postalCode,stateCode,isWithRequiredAge,onSuccess,onFailed,userContext) {ActionService._staticInstance.IsBillingInfoCorrect(countryCode,postalCode,stateCode,isWithRequiredAge,onSuccess,onFailed,userContext); }
+ActionService.UpdateAccountInfo= function(account,captcha,newPassword,oldPassword,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateAccountInfo(account,captcha,newPassword,oldPassword,onSuccess,onFailed,userContext); }
+ActionService.GetCustomerShipTo= function(ShipToCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCustomerShipTo(ShipToCode,onSuccess,onFailed,userContext); }
+ActionService.GetMatrixGroupItems= function(itemCode,pageSize,pageNumber,imageSize,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetMatrixGroupItems(itemCode,pageSize,pageNumber,imageSize,onSuccess,onFailed,userContext); }
+ActionService.AddToCartEx= function(counter,quantity,kitcomposition,unitmeasure,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddToCartEx(counter,quantity,kitcomposition,unitmeasure,onSuccess,onFailed,userContext); }
+ActionService.AddToCartWithWarehouseCode= function(counter,quantity,kitcomposition,unitmeasure,wareHouseCode,actualStock,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddToCartWithWarehouseCode(counter,quantity,kitcomposition,unitmeasure,wareHouseCode,actualStock,onSuccess,onFailed,userContext); }
+ActionService.GetItemPopup= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemPopup(itemCode,onSuccess,onFailed,userContext); }
+ActionService.GetMatrixItemDetails= function(itemCounter,itemCode,matrixCombination,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetMatrixItemDetails(itemCounter,itemCode,matrixCombination,onSuccess,onFailed,userContext); }
+ActionService.GetItemReviews= function(itemCode,sort,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemReviews(itemCode,sort,onSuccess,onFailed,userContext); }
+ActionService.GetItemImage= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemImage(itemCode,onSuccess,onFailed,userContext); }
+ActionService.CreateUpdateItemReview= function(itemCode,rating,comment,onSuccess,onFailed,userContext) {ActionService._staticInstance.CreateUpdateItemReview(itemCode,rating,comment,onSuccess,onFailed,userContext); }
+ActionService.VoteItemReview= function(itemCode,voterCustomerCode,voterContactCode,vote,customerCode,contactCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.VoteItemReview(itemCode,voterCustomerCode,voterContactCode,vote,customerCode,contactCode,onSuccess,onFailed,userContext); }
+ActionService.NotifyOnPriceDrop= function(itemcode,onSuccess,onFailed,userContext) {ActionService._staticInstance.NotifyOnPriceDrop(itemcode,onSuccess,onFailed,userContext); }
+ActionService.NotifyOnAvailability= function(itemcode,onSuccess,onFailed,userContext) {ActionService._staticInstance.NotifyOnAvailability(itemcode,onSuccess,onFailed,userContext); }
+ActionService.GetWarehouseByAddress= function(storeTypeCode,longtitude,latitude,distance,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetWarehouseByAddress(storeTypeCode,longtitude,latitude,distance,onSuccess,onFailed,userContext); }
+ActionService.UpdateStringResourceConfigValue= function(contentKey,contentValue,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateStringResourceConfigValue(contentKey,contentValue,onSuccess,onFailed,userContext); }
+ActionService.IsPageEditMode= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.IsPageEditMode(onSuccess,onFailed,userContext); }
+ActionService.TogglePageEditMode= function(mode,onSuccess,onFailed,userContext) {ActionService._staticInstance.TogglePageEditMode(mode,onSuccess,onFailed,userContext); }
+ActionService.UpdateTopicFromEditor= function(topicId,htmlContent,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateTopicFromEditor(topicId,htmlContent,onSuccess,onFailed,userContext); }
+ActionService.UpdateItemDescriptionFromEditor= function(contentKey,contentValue,contentType,onSuccess,onFailed,userContext) {ActionService._staticInstance.UpdateItemDescriptionFromEditor(contentKey,contentValue,contentType,onSuccess,onFailed,userContext); }
+ActionService.GetProductImageData= function(counter,itemCode,itemType,matrixGroupCounter,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetProductImageData(counter,itemCode,itemType,matrixGroupCounter,onSuccess,onFailed,userContext); }
+ActionService.ImageUploadSetAsImageDefault= function(itemCode,fileName,size,onSuccess,onFailed,userContext) {ActionService._staticInstance.ImageUploadSetAsImageDefault(itemCode,fileName,size,onSuccess,onFailed,userContext); }
+ActionService.ImageGetDuplicateImageFilename= function(filename,onSuccess,onFailed,userContext) {ActionService._staticInstance.ImageGetDuplicateImageFilename(filename,onSuccess,onFailed,userContext); }
+ActionService.GetNewCustomers= function(displayLimit,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetNewCustomers(displayLimit,onSuccess,onFailed,userContext); }
+ActionService.GetProductsLowInFreeStock= function(threshold,displayLimit,isActiveOnly,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetProductsLowInFreeStock(threshold,displayLimit,isActiveOnly,onSuccess,onFailed,userContext); }
+ActionService.GetStoreSettings= function(keys,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStoreSettings(keys,onSuccess,onFailed,userContext); }
+ActionService.GetWebRecentOrders= function(displayLimit,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetWebRecentOrders(displayLimit,onSuccess,onFailed,userContext); }
+ActionService.GetWebStats= function(rangeType,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetWebStats(rangeType,onSuccess,onFailed,userContext); }
+ActionService.GetWebSales= function(rangeType,dateFrom,dateTo,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetWebSales(rangeType,dateFrom,dateTo,onSuccess,onFailed,userContext); }
+ActionService.GetWebVisitors= function(dimension,dateFrom,dateTo,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetWebVisitors(dimension,dateFrom,dateTo,onSuccess,onFailed,userContext); }
+ActionService.RequestAddressBestMatch= function(billing,shipping,isResidence,onSuccess,onFailed,userContext) {ActionService._staticInstance.RequestAddressBestMatch(billing,shipping,isResidence,onSuccess,onFailed,userContext); }
+ActionService.GetStringResources= function(keys,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStringResources(keys,onSuccess,onFailed,userContext); }
+ActionService.GetAddressList= function(countryCode,postalCode,stateCode,searchString,exactMatch,pageNumber,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetAddressList(countryCode,postalCode,stateCode,searchString,exactMatch,pageNumber,onSuccess,onFailed,userContext); }
+ActionService.GetCity= function(countryCode,postalCode,stateCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCity(countryCode,postalCode,stateCode,onSuccess,onFailed,userContext); }
+ActionService.GetCounty= function(countryCode,postalCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCounty(countryCode,postalCode,onSuccess,onFailed,userContext); }
+ActionService.IsStateCodeValid= function(countryCode,postalCode,stateCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.IsStateCodeValid(countryCode,postalCode,stateCode,onSuccess,onFailed,userContext); }
+ActionService.IsPostalCodeValid= function(countryCode,postalCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.IsPostalCodeValid(countryCode,postalCode,onSuccess,onFailed,userContext); }
+ActionService.ValidatePostalCode= function(country,postal,stateCode,shipToCountry,shipToPostal,shipToStateCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.ValidatePostalCode(country,postal,stateCode,shipToCountry,shipToPostal,shipToStateCode,onSuccess,onFailed,userContext); }
+ActionService.ApplyCreditMemos= function(jsonData,onSuccess,onFailed,userContext) {ActionService._staticInstance.ApplyCreditMemos(jsonData,onSuccess,onFailed,userContext); }
+ActionService.ApplyLoyaltyPoints= function(points,onSuccess,onFailed,userContext) {ActionService._staticInstance.ApplyLoyaltyPoints(points,onSuccess,onFailed,userContext); }
+ActionService.ApplyGiftCodes= function(jsonData,onSuccess,onFailed,userContext) {ActionService._staticInstance.ApplyGiftCodes(jsonData,onSuccess,onFailed,userContext); }
+ActionService.VerifyGiftCode= function(code,onSuccess,onFailed,userContext) {ActionService._staticInstance.VerifyGiftCode(code,onSuccess,onFailed,userContext); }
+ActionService.CheckIfGiftCodeIsOwned= function(code,onSuccess,onFailed,userContext) {ActionService._staticInstance.CheckIfGiftCodeIsOwned(code,onSuccess,onFailed,userContext); }
+ActionService.AddGiftCode= function(code,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddGiftCode(code,onSuccess,onFailed,userContext); }
+ActionService.RemoveGiftCode= function(code,onSuccess,onFailed,userContext) {ActionService._staticInstance.RemoveGiftCode(code,onSuccess,onFailed,userContext); }
+ActionService.GetInventoryFreeStock= function(itemCode,unitMeasureCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetInventoryFreeStock(itemCode,unitMeasureCode,onSuccess,onFailed,userContext); }
+ActionService.Version= function(onSuccess,onFailed,userContext) {ActionService._staticInstance.Version(onSuccess,onFailed,userContext); }
+ActionService.SyncImages= function(totalImages,currentImageRow,syncType,onSuccess,onFailed,userContext) {ActionService._staticInstance.SyncImages(totalImages,currentImageRow,syncType,onSuccess,onFailed,userContext); }
+ActionService.GetItemImages= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemImages(itemCode,onSuccess,onFailed,userContext); }
+ActionService.GetStorePickUpInitialnfoToJSON= function(itemCode,unitMeassureCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStorePickUpInitialnfoToJSON(itemCode,unitMeassureCode,onSuccess,onFailed,userContext); }
+ActionService.GetStorePickupInventoryWarehouseListToJSON= function(isFirstLoad,itemCode,kitComposition,unitMeasureCode,postalCode,city,state,country,nextRecord,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStorePickupInventoryWarehouseListToJSON(isFirstLoad,itemCode,kitComposition,unitMeasureCode,postalCode,city,state,country,nextRecord,onSuccess,onFailed,userContext); }
+ActionService.GetStorePickupWarehouseStoreHoursToJSON= function(warehouseCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStorePickupWarehouseStoreHoursToJSON(warehouseCode,onSuccess,onFailed,userContext); }
+ActionService.GetStorePickupWarehouseInfo= function(warehouseCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetStorePickupWarehouseInfo(warehouseCode,onSuccess,onFailed,userContext); }
+ActionService.GetOverSizedItemShippingMethodToJson= function(itemCode,unitMeasure,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetOverSizedItemShippingMethodToJson(itemCode,unitMeasure,onSuccess,onFailed,userContext); }
+ActionService.AddItemToCart= function(itemCounter,itemCode,quantity,unitMeasureCode,cartTypeIndex,onSuccess,onFailed,userContext) {ActionService._staticInstance.AddItemToCart(itemCounter,itemCode,quantity,unitMeasureCode,cartTypeIndex,onSuccess,onFailed,userContext); }
+ActionService.ValidateEmailAddress= function(initializeRequest,emailAddress,accountType,onSuccess,onFailed,userContext) {ActionService._staticInstance.ValidateEmailAddress(initializeRequest,emailAddress,accountType,onSuccess,onFailed,userContext); }
+ActionService.GetProductRatingSummary= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetProductRatingSummary(itemCode,onSuccess,onFailed,userContext); }
+ActionService.GetProductRatings= function(itemCode,nextRecord,ratingPageSize,sortBy,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetProductRatings(itemCode,nextRecord,ratingPageSize,sortBy,onSuccess,onFailed,userContext); }
+ActionService.RateComment= function(itemCode,customerId,contactId,vote,onSuccess,onFailed,userContext) {ActionService._staticInstance.RateComment(itemCode,customerId,contactId,vote,onSuccess,onFailed,userContext); }
+ActionService.GetCustomerCurrentRatingJson= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetCustomerCurrentRatingJson(itemCode,onSuccess,onFailed,userContext); }
+ActionService.SaveRating= function(itemCode,rating,comment,onSuccess,onFailed,userContext) {ActionService._staticInstance.SaveRating(itemCode,rating,comment,onSuccess,onFailed,userContext); }
+ActionService.CheckProductNotificationSubscription= function(notificationType,itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.CheckProductNotificationSubscription(notificationType,itemCode,onSuccess,onFailed,userContext); }
+ActionService.VoidRMA= function(rmaCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.VoidRMA(rmaCode,onSuccess,onFailed,userContext); }
+ActionService.GetItemSalesPrice= function(counter,itemCode,quantity,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetItemSalesPrice(counter,itemCode,quantity,onSuccess,onFailed,userContext); }
+ActionService.GetAmountCustomerCurrencyFormat= function(amount,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetAmountCustomerCurrencyFormat(amount,onSuccess,onFailed,userContext); }
+ActionService.GetExpectedShippingDate= function(itemCode,onSuccess,onFailed,userContext) {ActionService._staticInstance.GetExpectedShippingDate(itemCode,onSuccess,onFailed,userContext); }
+var gtc = Sys.Net.WebServiceProxy._generateTypedConstructor;
+Type.registerNamespace('InterpriseSuiteEcommerceCommon.DTO');
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.ShippingCalculationSummary) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.ShippingCalculationSummary=gtc("InterpriseSuiteEcommerceCommon.DTO.ShippingCalculationSummary");
+InterpriseSuiteEcommerceCommon.DTO.ShippingCalculationSummary.registerClass('InterpriseSuiteEcommerceCommon.DTO.ShippingCalculationSummary');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.ShippingMethodDTO) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.ShippingMethodDTO=gtc("InterpriseSuiteEcommerceCommon.DTO.ShippingMethodDTO");
+InterpriseSuiteEcommerceCommon.DTO.ShippingMethodDTO.registerClass('InterpriseSuiteEcommerceCommon.DTO.ShippingMethodDTO');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.StateDTO) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.StateDTO=gtc("InterpriseSuiteEcommerceCommon.DTO.StateDTO");
+InterpriseSuiteEcommerceCommon.DTO.StateDTO.registerClass('InterpriseSuiteEcommerceCommon.DTO.StateDTO');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.SalesOrderHistoryCollection) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.SalesOrderHistoryCollection=gtc("InterpriseSuiteEcommerceCommon.DTO.SalesOrderHistoryCollection");
+InterpriseSuiteEcommerceCommon.DTO.SalesOrderHistoryCollection.registerClass('InterpriseSuiteEcommerceCommon.DTO.SalesOrderHistoryCollection');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.OpenInvoicesCollection) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.OpenInvoicesCollection=gtc("InterpriseSuiteEcommerceCommon.DTO.OpenInvoicesCollection");
+InterpriseSuiteEcommerceCommon.DTO.OpenInvoicesCollection.registerClass('InterpriseSuiteEcommerceCommon.DTO.OpenInvoicesCollection');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.AddressDTO) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.AddressDTO=gtc("InterpriseSuiteEcommerceCommon.DTO.AddressDTO");
+InterpriseSuiteEcommerceCommon.DTO.AddressDTO.registerClass('InterpriseSuiteEcommerceCommon.DTO.AddressDTO');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.SystemPostalCode) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.SystemPostalCode=gtc("InterpriseSuiteEcommerceCommon.DTO.SystemPostalCode");
+InterpriseSuiteEcommerceCommon.DTO.SystemPostalCode.registerClass('InterpriseSuiteEcommerceCommon.DTO.SystemPostalCode');
+}
+if (typeof(InterpriseSuiteEcommerceCommon.DTO.CreditCardDTO) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DTO.CreditCardDTO=gtc("InterpriseSuiteEcommerceCommon.DTO.CreditCardDTO");
+InterpriseSuiteEcommerceCommon.DTO.CreditCardDTO.registerClass('InterpriseSuiteEcommerceCommon.DTO.CreditCardDTO');
+}
+Type.registerNamespace('InterpriseSuiteEcommerceCommon');
+if (typeof(InterpriseSuiteEcommerceCommon.DateRangeType) === 'undefined') {
+InterpriseSuiteEcommerceCommon.DateRangeType = function() { throw Error.invalidOperation(); }
+InterpriseSuiteEcommerceCommon.DateRangeType.prototype = {Date: 0,Week: 1,Month: 2,Year: 3}
+InterpriseSuiteEcommerceCommon.DateRangeType.registerEnum('InterpriseSuiteEcommerceCommon.DateRangeType', true);
+}

@@ -1,0 +1,74 @@
+/* Hospital and clinical healthcare page theme. Shared component rules live in industry-detail-common.css. */
+#hospital-page {
+  --industry-hero-image: url('https://www.bisonfilters.com.au/images/hospital/hospital-operating-theatre.jpg');
+  --industry-product-pattern: url('https://www.bisonfilters.com.au/images/cleanroom/product-architecture-background.png');
+  --industry-cert-image: url('https://www.bisonfilters.com.au/images/hospital/hospital-radiotherapy-room.jpg');
+}
+
+/* The hospital Figma frame uses a 1520px content rail on a 1920px canvas. */
+#hospital-page .cr-wrap {
+  max-width: 1560px;
+}
+
+#hospital-page .cr-hero h1 {
+  max-width: 940px;
+}
+
+@media (max-width: 1600px) {
+  #hospital-page .cr-hero h1 {
+    max-width: 940px;
+  }
+}
+
+/* ===== SEO update additions ===== */
+#hospital-page .cr-hero h1{text-transform:none;max-width:860px}
+#hospital-page .cr-package{padding:90px 0;background:#fff}
+#hospital-page .cr-table-scroll{overflow-x:auto;background:#fff;border-radius:5px;box-shadow:0 3px 12px #00000010}
+#hospital-page .cr-pkg-table{width:100%;border-collapse:collapse;font-size:16px;min-width:900px}
+#hospital-page .cr-pkg-table th,#hospital-page .cr-pkg-table td{padding:16px 18px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+#hospital-page .cr-pkg-table thead th{background:var(--cr-blue);color:#fff;font:700 13px/1.4 Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+#hospital-page .cr-pkg-table tbody th{color:var(--cr-blue);font:700 16px/1.3 Montserrat,Arial,sans-serif;white-space:nowrap}
+#hospital-page .cr-pkg-table tbody tr:nth-child(even){background:#f8fbfe}
+#hospital-page .cr-pkg-table a{font-weight:600}
+#hospital-page .cr-note{font-size:16px;color:#777;margin-top:18px}
+#hospital-page .cr-architecture li a{color:var(--cr-blue)}
+#hospital-page .cr-product-grid{grid-template-columns:repeat(2,1fr)}
+#hospital-page .cr-certification{margin-top:-180px}
+#hospital-page .cr-maint{padding:90px 0;background:#f5f5f5}
+#hospital-page .cr-maint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#hospital-page .cr-maint-card{padding:32px}
+#hospital-page .cr-maint-card ul{padding-left:18px;margin:0 0 12px;font-size:16px;line-height:1.7}
+#hospital-page .cr-small{font-size:14px!important;color:#888}
+#hospital-page .cr-tender{padding:90px 0}
+#hospital-page .cr-tender-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+#hospital-page .cr-deliverables{list-style:none;margin:0;padding:0;border-top:2px solid var(--cr-blue)}
+#hospital-page .cr-deliverables li{padding:18px 0;border-bottom:1px solid #e5e5e5}
+#hospital-page .cr-deliverables strong{display:block;font:700 18px/1.3 Montserrat,Arial,sans-serif;color:#333}
+#hospital-page .cr-deliverables span{font-size:16px;color:#777}
+#hospital-page .cr-reviewer{font-size:14px!important;color:#888;font-style:italic;margin-top:-10px}
+#hospital-page .cr-related{padding:70px 0;background:#f5f8fb}
+#hospital-page .cr-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#hospital-page .cr-related-grid a{display:block;background:#fff;border:1px solid #e1e9f0;border-radius:5px;padding:20px 22px;text-decoration:none}
+#hospital-page .cr-related-grid a:hover{border-color:var(--cr-blue)}
+#hospital-page .cr-related-grid strong{display:block;font:700 17px/1.3 Montserrat,Arial,sans-serif;color:var(--cr-blue);margin-bottom:4px}
+#hospital-page .cr-related-grid span{font-size:15px;color:#777}
+.bf-shell .sticky-cta-group{position:fixed;right:24px;bottom:104px;z-index:999;display:flex;align-items:center;gap:10px}
+.bf-shell .sticky-cta-group .sticky-quote-btn{position:static!important}
+.bf-shell .sticky-call-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0f7be8!important;border:2px solid #0f7be8;box-shadow:0 14px 30px rgba(15,123,232,.22);text-decoration:none!important}
+@media (max-width:1000px){#hospital-page .cr-maint-grid,#hospital-page .cr-related-grid{grid-template-columns:repeat(2,1fr)}#hospital-page .cr-tender-layout{grid-template-columns:1fr;gap:30px}}
+@media (max-width:768px){.bf-shell .mobile-sticky-cta{display:flex!important;align-items:center;gap:10px}.bf-shell .sticky-call-btn{width:42px;height:42px;border-width:0;box-shadow:0 10px 24px rgba(6,36,64,.24)}.bf-shell .sticky-cta-group{display:none!important}}
+@media (max-width:600px){
+ #hospital-page .cr-package,#hospital-page .cr-maint,#hospital-page .cr-tender,#hospital-page .cr-related{padding:56px 0}
+ #hospital-page .cr-product-grid,#hospital-page .cr-maint-grid,#hospital-page .cr-related-grid{grid-template-columns:1fr}
+ #hospital-page .cr-table-scroll{background:transparent;box-shadow:none;overflow:visible}
+ #hospital-page .cr-pkg-table{min-width:0;font-size:15px}
+ #hospital-page .cr-pkg-table thead{display:none}
+ #hospital-page .cr-pkg-table,#hospital-page .cr-pkg-table tbody{display:block}
+ #hospital-page .cr-pkg-table tbody tr{display:block;background:#fff!important;border-radius:5px;box-shadow:0 3px 12px #0000000d;margin-bottom:12px;padding:12px 14px}
+ #hospital-page .cr-pkg-table tbody th{display:block;border:0;padding:0 0 6px}
+ #hospital-page .cr-pkg-table tbody td{display:grid;grid-template-columns:80px 1fr;gap:10px;border:0;padding:4px 0}
+ #hospital-page .cr-pkg-table tbody td::before{content:attr(data-label);font:700 11px/1.6 Montserrat,Arial,sans-serif;text-transform:uppercase;color:#999}
+}
+
+#hospital-page .cr-pkg-table td,#hospital-page .cr-pkg-table td span{font-size:15px!important;line-height:1.5!important;color:#555}
+@media (max-width:600px){#hospital-page .cr-pkg-table td,#hospital-page .cr-pkg-table td span{font-size:14px!important}}

@@ -1,0 +1,21 @@
+/* Hospital and clinical healthcare page theme. Shared component rules live in industry-detail-common.css. */
+#hospital-page {
+  --industry-hero-image: url('/images/hospital/hospital-operating-theatre.jpg');
+  --industry-product-pattern: url('/images/cleanroom/product-architecture-background.png');
+  --industry-cert-image: url('/images/hospital/hospital-radiotherapy-room.jpg');
+}
+
+/* The hospital Figma frame uses a 1520px content rail on a 1920px canvas. */
+#hospital-page .cr-wrap {
+  max-width: 1560px;
+}
+
+#hospital-page .cr-hero h1 {
+  max-width: 940px;
+}
+
+@media (max-width: 1600px) {
+  #hospital-page .cr-hero h1 {
+    max-width: 940px;
+  }
+}
