@@ -6,6 +6,7 @@ Static staging site for page refreshes prepared by Digilari. Not for indexing (e
 |---|---|---|
 | HVAC contractors | `hvac-industry.html` | /hvac-industry.aspx |
 | Hospitals & healthcare | `hospital-industry.html` | /hospital-industry.aspx |
+| Cleanrooms & pharmaceutical | `cleanroom-industry.html` | /cleanroom-and-pharmaceutical-industry.aspx |
 | Bag Filters (category pilot) | `bag-filters.html` | /c-83-bag-filters.aspx |
 | Our Services | `services.html` | /services.aspx |
 | Air filter grades hub (new) | `air-filter-grades.html` | proposed /t-air-filter-grades.aspx |

@@ -1,0 +1,14 @@
+/* Cleanroom and pharmaceutical page theme. Shared component rules live in industry-detail-common.css. */
+#cleanroom-page {
+  --industry-hero-image: url('https://www.bisonfilters.com.au/images/cleanroom/hero.jpg');
+  --industry-product-pattern: url('https://www.bisonfilters.com.au/images/cleanroom/product-architecture-background.png');
+  --industry-cert-image: url('https://www.bisonfilters.com.au/images/cleanroom/certification-cleanroom-background-image.jpg');
+}
+/* Matches the hospital page rail and title width */
+#cleanroom-page .cr-wrap { max-width: 1560px; }
+#cleanroom-page .cr-hero h1 { max-width: 940px; text-transform: uppercase; }
+/* Sticky Call + Quick Quote (shell) */
+.bf-shell .sticky-cta-group{position:fixed;right:24px;bottom:104px;z-index:999;display:flex;align-items:center;gap:10px}
+.bf-shell .sticky-cta-group .sticky-quote-btn{position:static!important}
+.bf-shell .sticky-call-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0f7be8!important;border:2px solid #0f7be8;box-shadow:0 14px 30px rgba(15,123,232,.22);text-decoration:none!important}
+@media (max-width:768px){.bf-shell .mobile-sticky-cta{display:flex!important;align-items:center;gap:10px}.bf-shell .sticky-call-btn{width:42px;height:42px;border-width:0;box-shadow:0 10px 24px rgba(6,36,64,.24)}.bf-shell .sticky-cta-group{display:none!important}}

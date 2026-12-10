@@ -21,7 +21,7 @@
 }
 
 /* ===== SEO update additions ===== */
-#hospital-page .cr-hero h1{text-transform:none;max-width:860px}
+#hospital-page .cr-hero h1{text-transform:uppercase;max-width:940px}
 #hospital-page .cr-package{padding:90px 0;background:#fff}
 #hospital-page .cr-table-scroll{overflow-x:auto;background:#fff;border-radius:5px;box-shadow:0 3px 12px #00000010}
 #hospital-page .cr-pkg-table{width:100%;border-collapse:collapse;font-size:16px;min-width:900px}

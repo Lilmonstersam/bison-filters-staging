@@ -1,13 +1,12 @@
 /* HVAC contractor page theme. Shared component rules live in industry-detail-common.css. */
 #hvac-page {
-  --industry-hero-image: url('/images/hvac/hvac-plant-room.jpg'); /* DEV: replace with final HVAC plant room / AHU photo */
+  --industry-hero-image: url('hvac-hero-banner.jpg'); /* DEV: upload as /images/hvac/hvac-hero-banner.jpg */
   --industry-product-pattern: url('/images/cleanroom/product-architecture-background.png');
   --industry-cert-image: none;
 }
 #hvac-page .cr-wrap { max-width: 1560px; }
-#hvac-page .cr-hero { background-color: #063352; }
-#hvac-page .cr-hero h1 { max-width: 860px; }
-#hvac-page .cr-eyebrow { margin: 56px 0 72px; }
+#hvac-page .cr-hero { background-color: #0072c9; background-size: auto, auto 100%; background-position: 0 0, right center; }
+#hvac-page .cr-hero h1 { max-width: 940px; text-transform: uppercase; }
 #hvac-page .cr-hero .cr-button i { font-size: 13px; }
 #hvac-page .cr-hero-link { display: inline-block; margin-top: 26px; color: #fff; font: 600 15px/1.4 Montserrat, Arial, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
 #hvac-page .cr-hero-link i { margin-left: 6px; font-size: 12px; }
@@ -15,8 +14,6 @@
 /* Six "Why Choose" cards, moved to the top per client request */
 #hvac-page .cr-benefits-six { grid-template-columns: repeat(3, 1fr); row-gap: 64px; }
 #hvac-page .cr-benefits-six .cr-card { min-height: 260px; }
-#hvac-page .cr-benefits-six .cr-card-icon img { width: 80px; height: 80px; }
-#hvac-page .cr-benefits-six .cr-card-icon { background: transparent; }
 
 /* Grade table */
 #hvac-page .cr-grades { margin-top: 100px; }
@@ -79,3 +76,11 @@
   #hvac-page .cr-grade-table tbody td { display: grid; grid-template-columns: 96px 1fr; gap: 10px; border: 0; padding: 5px 0; }
   #hvac-page .cr-grade-table tbody td::before { content: attr(data-label); font: 700 11px/1.6 Montserrat, Arial, sans-serif; text-transform: uppercase; color: #999; letter-spacing: .4px; }
 }
+
+@media (max-width: 1000px) { #hvac-page .cr-hero { background-size: auto, cover; background-position: 0 0, 70% center; } }
+
+/* Desktop sticky Call + Quick Quote, matching the hospital page */
+.bf-shell .sticky-cta-group{position:fixed;right:24px;bottom:104px;z-index:999;display:flex;align-items:center;gap:10px}
+.bf-shell .sticky-cta-group .sticky-quote-btn{position:static!important}
+.bf-shell .sticky-call-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0f7be8!important;border:2px solid #0f7be8;box-shadow:0 14px 30px rgba(15,123,232,.22);text-decoration:none!important}
+@media (max-width:768px){.bf-shell .sticky-cta-group{display:none!important}}
